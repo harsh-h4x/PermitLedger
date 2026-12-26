@@ -1,0 +1,24 @@
+$ python --version
+Python 3.12.16
+$ permitledger --version
+0.1.0
+$ permitledger synthetic.jsonl > report.json
+exit=1 (exceptions expected in synthetic export)
+$ python -c "... read report.json; summarize status counts and reasons ..."
+events: 15 | actions: 5
+  consistent         1
+  indeterminate      1
+  mismatch           1
+  missing_evidence   1
+  refused            1
+reason codes:
+  binding_mismatch_action_digest: 1
+  claim_without_observation: 1
+  missing_observation: 1
+  observed_outcome_indeterminate: 1
+  refusal_recorded_no_observation: 1
+$ python -m unittest discover -s tests -v
+----------------------------------------------------------------------
+Ran 27 tests in 2.733s
+
+OK

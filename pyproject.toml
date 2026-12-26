@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "permitledger"
+version = "0.1.0"
+description = "Offline correlation of sanitized agent-approval and observed-action evidence"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Harsh Sharma"}]
+dependencies = []
+keywords = ["audit", "approval", "evidence", "agent", "mcp"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.29,<2"]
+
+[project.scripts]
+permitledger = "permitledger.cli:main"
+permitledger-mcp = "permitledger.server:main"
+
+[project.urls]
+Repository = "https://github.com/harsh-h4x/PermitLedger"
+
+[tool.setuptools.packages.find]
+where = ["src"]

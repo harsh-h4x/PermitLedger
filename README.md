@@ -1,12 +1,10 @@
 # PermitLedger
 
-**Reconcile the actions an agent was permitted to take with the actions an export says were observed.**
-
-PermitLedger is a local Python library, command-line utility and optional MCP server for post-action audit of explicitly supplied sanitized approval-event exports. It correlates proposal, decision, observation and optional claim records, checks SHA-256 action-digest bindings and exact scope labels, and classifies missing evidence, denials, mismatches and uncertain results. It never grants approvals or executes actions.
+A local Python library, CLI and optional MCP server for reviewing sanitized approval-event exports after execution. It correlates proposal, decision, observation and optional claim records, checks SHA-256 action-digest bindings and exact scope labels, and classifies missing evidence, denials, mismatches and uncertain results. It never grants approvals or executes actions.
 
 ## Why this matters
 
-A tool invocation log alone does not establish approval scope. A decision alone does not establish execution. A claimed success isn't observation. PermitLedger organizes the evidence consistently without revealing submitted action IDs, digests, destinations, actor labels or session labels in its output.
+Invocation logs, approval decisions and claims of success are not equivalent evidence of authorized execution. PermitLedger organizes the evidence consistently without revealing submitted action IDs, digests, destinations, actor labels or session labels in its output.
 
 Unlike a live approval gate, it has no executor, write capability, policy override or authentication capability. Adjacent projects include [mcp-approvals](https://github.com/marklynd/mcp-approvals) and [approval-gate-mcp](https://github.com/itcustomsolution/approval-gate-mcp), which focus on requesting/recording approvals and enforcing them through trusted execution components. This project is a complementary, independent post-action audit preview, not a claim that the concept is unique or superior. It follows the structured approval metadata and execution evidence rationale in [OWASP AI Agent Security](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) and [OWASP Agentic Evidence](https://owasp.org/projects/agentic-evidence); it is not endorsed by OWASP and is not an assurance against the full threat model.
 

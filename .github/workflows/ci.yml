@@ -33,8 +33,13 @@ jobs:
           set -e
           cat report.txt
           test "$result" = 1
-          grep -F 'consistent' report.txt
-          grep -F 'mismatch' report.txt
+          python -c "import json; report=json.load(open('report.txt', encoding='utf-8')); assert report['status_counts']=={'consistent':1,'indeterminate':1,'mismatch':1,'missing_evidence':1,'refused':1}"
+          set +e
+          permitledger - < "$ROOT/examples/synthetic.jsonl" > stdin-report.txt
+          result=$?
+          set -e
+          test "$result" = 1
+          python -c "import json; assert json.load(open('report.txt',encoding='utf-8'))==json.load(open('stdin-report.txt',encoding='utf-8'))"
       - uses: actions/upload-artifact@v4
         with:
           name: permitledger-${{ matrix.os }}-py${{ matrix.python }}

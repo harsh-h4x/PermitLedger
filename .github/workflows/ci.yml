@@ -18,3 +18,24 @@ jobs:
       - run: python -m pip install ".[mcp]" build
       - run: python -m unittest discover -s tests -v
       - run: python -m build
+      - name: Install and check built distribution
+        shell: bash
+        run: |
+          python -m pip install twine
+          python -m twine check dist/*
+          python -m pip install --force-reinstall --no-deps dist/*.whl
+          ROOT="$PWD"
+          mkdir -p "$RUNNER_TEMP/permitledger-consumer"
+          cd "$RUNNER_TEMP/permitledger-consumer"
+          set +e
+          permitledger "$ROOT/examples/synthetic.jsonl" > report.txt
+          result=$?
+          set -e
+          cat report.txt
+          test "$result" = 1
+          grep -F 'consistent' report.txt
+          grep -F 'mismatch' report.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: permitledger-${{ matrix.os }}-py${{ matrix.python }}
+          path: dist/
